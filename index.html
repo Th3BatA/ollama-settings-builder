@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ollama Settings Builder: Commands for Mac, Windows, Linux, Docker</title>
+<meta name="description" content="Pick your Ollama settings and get the exact commands to save them on Mac, Windows, Linux or Docker, plus the commands to undo them.">
+<link rel="canonical" href="https://th3bata.github.io/ollama-settings-builder/">
+<style>
+:root{--ink:#241f2e;--muted:#625a70;--paper:#f7f1e8;--card:#fffdfa;--line:#dfd4c4;--acc:#5b2d9c;--soft:#efe6fa;--code:#221a30;--warn:#7a3d00;--warnbg:#fdecd2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:1.4rem;line-height:1.25;margin:48px 0 10px;text-wrap:balance}
+h3{font-size:1.02rem;margin:22px 0 6px}
+p,main>ul{max-width:68ch;margin:0 0 14px}
+a{color:var(--acc)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:650;padding:0;margin-bottom:8px}
+.os,.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.os label{position:relative;cursor:pointer}
+.os input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.os span,.presets button{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.presets button{cursor:pointer}
+.presets button:hover{background:var(--soft)}
+.os input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.os input:focus-visible+span,:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.row{padding:13px 0;border-top:1px solid var(--line)}
+.row label.t{display:block;font-weight:600;margin-bottom:5px}
+.row small{display:block;color:var(--muted);font-size:.86rem;margin-top:5px}
+select,input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 12px;border:1px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink)}
+.row label.c{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.out{position:sticky;top:16px}
+.out .head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 8px}
+.out .head h3{margin:0}
+.copy{min-height:44px;padding:6px 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:inherit;cursor:pointer}
+pre{background:var(--code);color:#f5eefc;border-radius:12px;padding:16px;margin:0 0 14px;overflow-x:auto;font-size:.88rem;line-height:1.6}
+ol{margin:0 0 14px;padding-left:22px}
+.note{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.err{color:#9c1c1c;font-weight:600;margin:6px 0 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.out{position:static}}
+</style>
+</head>
+<body>
+<main>
+<h1>Ollama settings builder</h1>
+<p>Ollama's settings are saved in a different place on every system. Choose yours, pick what you want to change, and copy the commands. You also get the commands to undo it. Everything runs in your browser.</p>
+
+<fieldset><legend>Where does Ollama run?</legend>
+<div class="os" id="os">
+<label><input type="radio" name="os" value="mac" checked><span>Mac app</span></label>
+<label><input type="radio" name="os" value="win"><span>Windows app</span></label>
+<label><input type="radio" name="os" value="linux"><span>Linux service</span></label>
+<label><input type="radio" name="os" value="docker"><span>Docker</span></label>
+</div></fieldset>
+
+<fieldset><legend>Start from a common setup (optional)</legend>
+<div class="presets">
+<button type="button" data-p="code">Coding tools</button>
+<button type="button" data-p="lan">Use it from my phone</button>
+<button type="button" data-p="mem">Save memory</button>
+<button type="button" data-p="clear">Clear all</button>
+</div></fieldset>
+
+<div class="grid">
+<form id="f" onsubmit="return false">
+<div class="row"><label class="t" for="ctx">Context length</label>
+<select id="ctx"><option value="">Leave as it is</option><option value="4096">4,096 tokens</option><option value="8192">8,192 tokens</option><option value="16384">16,384 tokens</option><option value="32768">32,768 tokens</option><option value="65536">65,536 tokens</option><option value="131072">131,072 tokens</option></select>
+<small>How much text the model can hold at once. More context needs more memory. Ollama suggests at least 64,000 for coding tools, agents and web search.</small></div>
+<div class="row"><label class="t" for="keep">Keep the model loaded</label>
+<select id="keep"><option value="">Leave as it is (5 minutes)</option><option value="0">Unload right after each answer</option><option value="30m">30 minutes</option><option value="1h">1 hour</option><option value="24h">24 hours</option><option value="-1">Until I stop it</option></select>
+<small>Longer means a faster next answer, but the memory stays in use.</small></div>
+<div class="row"><label class="t" for="kv">Context cache precision</label>
+<select id="kv"><option value="">Leave as it is (f16)</option><option value="q8_0">q8_0: about half the cache memory</option><option value="q4_0">q4_0: about a quarter, with more quality loss</option></select>
+<small>Applies to every model. It only works when flash attention is on, which Ollama does by itself on hardware that supports it.</small></div>
+<div class="row"><label class="t" for="par">Requests answered at the same time, per model</label>
+<select id="par"><option value="">Leave as it is</option><option>1</option><option>2</option><option>4</option></select>
+<small>Each extra request reserves its own full context.</small></div>
+<div class="row"><label class="t" for="max">Models loaded at once</label>
+<select id="max"><option value="">Leave as it is</option><option>1</option><option>2</option><option>3</option></select></div>
+<div class="row"><label class="t" for="dir">Model folder</label>
+<input type="text" id="dir" autocomplete="off" spellcheck="false" aria-describedby="dirh dire">
+<small id="dirh"></small><p class="err" id="dire" role="alert" hidden></p></div>
+<div class="row"><label class="c"><input type="checkbox" id="lan"> Let other devices on my network connect</label></div>
+<div class="row"><label class="c"><input type="checkbox" id="ext"> Let browser extensions connect</label></div>
+<div class="row"><label class="c"><input type="checkbox" id="nocloud"> Turn off Ollama's cloud features</label></div>
+</form>
+
+<section class="out" aria-label="Your commands">
+<div class="head"><h3 id="h1l">Commands</h3><button type="button" class="copy" data-c="cmd">Copy</button></div>
+<pre tabindex="0" aria-labelledby="h1l"><code id="cmd"></code></pre>
+<ol id="steps"></ol>
+<div id="notes"></div>
+<div class="head"><h3 id="h2l">Undo it later</h3><button type="button" class="copy" data-c="undo">Copy</button></div>
+<pre tabindex="0" aria-labelledby="h2l"><code id="undo"></code></pre>
+<p id="un"></p>
+<p>Undoing returns each setting to Ollama's own default, not to a value you had before.</p>
+</section>
+</div>
+<noscript><p>This builder needs JavaScript. The table below lists the settings and <a href="https://docs.ollama.com/faq">Ollama's FAQ</a> explains how to save them by hand.</p></noscript>
+
+<h2>How to check the change worked</h2>
+<p>Run any model, then type <code>ollama ps</code>. The CONTEXT column shows the context length in use and UNTIL shows when the model will unload. For everything else, look for the line that says <code>server config</code> in Ollama's log, which lists every setting the server read when it started.</p>
+<p>If <code>ollama ps</code> shows part of the model on the CPU after you raise the context, it no longer fits in graphics memory. Lower the context, or work through <a href="https://localaiscout.com/ollama-not-using-gpu/">why Ollama isn't using your GPU</a>.</p>
+
+<h2>Why a setting gets ignored</h2>
+<h3>The Ollama app has its own settings</h3>
+<p>On Mac and Windows, a context length, model folder, network or browser option chosen inside the Ollama app replaces the matching value set by a command. Check the app's Settings first.</p>
+<h3>It was set in the wrong place</h3>
+<p>A line in <code>.zshrc</code> or <code>.bashrc</code> only reaches programs started from that terminal. The Mac app and the Linux service start without it.</p>
+<h3>Ollama wasn't restarted</h3>
+<p>Settings are read once, when the server starts. Closing the window leaves it running, so <a href="https://localaiscout.com/stop-restart-quit-ollama/">quit Ollama fully</a> and open it again.</p>
+<h3>The app you use sends its own value</h3>
+<p>A coding tool or chat app can ask for a different context length or unload time with each request, and that beats the server setting.</p>
+
+<h2>The settings this page writes</h2>
+<div class="tw"><table>
+<thead><tr><th scope="col">Variable</th><th scope="col">What it controls</th><th scope="col">Default</th></tr></thead>
+<tbody>
+<tr><td><code>OLLAMA_CONTEXT_LENGTH</code></td><td>Context length for models that don't set their own</td><td>4K under 24 GiB of VRAM, 32K from 24 to 48 GiB, 256K from 48 GiB</td></tr>
+<tr><td><code>OLLAMA_KEEP_ALIVE</code></td><td>How long a model stays in memory after its last request</td><td>5 minutes</td></tr>
+<tr><td><code>OLLAMA_KV_CACHE_TYPE</code></td><td>Precision of the context cache</td><td>f16</td></tr>
+<tr><td><code>OLLAMA_NUM_PARALLEL</code></td><td>Requests one model handles at the same time</td><td>1 on most systems; chosen from available memory for MLX models on a Mac</td></tr>
+<tr><td><code>OLLAMA_MAX_LOADED_MODELS</code></td><td>Models held in memory together</td><td>3 per GPU, or 3 on a CPU; 1 on Windows with a Radeon card</td></tr>
+<tr><td><code>OLLAMA_MODELS</code></td><td>Folder where downloads are kept</td><td><code>.ollama/models</code> in your home folder; <code>/usr/share/ollama/.ollama/models</code> on Linux</td></tr>
+<tr><td><code>OLLAMA_HOST</code></td><td>Address and port Ollama listens on</td><td><code>127.0.0.1:11434</code>, this computer only</td></tr>
+<tr><td><code>OLLAMA_ORIGINS</code></td><td>Extra websites and extensions allowed to connect</td><td>Local addresses and a few desktop app types</td></tr>
+<tr><td><code>OLLAMA_NO_CLOUD</code></td><td>Turns off cloud models and web search</td><td>Off</td></tr>
+</tbody></table></div>
+
+<h2>Not sure how much context your computer can take?</h2>
+<p><a href="https://localaiscout.com/can-i-run-it/">Can I Run It?</a> works out the memory a model needs on your Mac, PC, phone or Raspberry Pi before you download it.</p>
+
+<footer>
+<p>Checked against <a href="https://docs.ollama.com/faq">Ollama's documentation</a> and source code on December 17, 2026 (latest release then: 0.40.23). Not affiliated with Ollama.</p>
+<p>By Annie Vane, <a href="https://localaiscout.com/">Local AI Scout</a>. Spotted a mistake? <a href="https://github.com/Th3BatA/ollama-settings-builder/issues">Open an issue</a>.</p>
+</footer>
+</main>
+<script src="builder.js"></script>
+<script>
+const $=id=>document.getElementById(id), IDS=['ctx','keep','kv','par','max'], BOX=['lan','ext','nocloud'];
+const HINT={mac:['/Volumes/External/ollama','A full path, for example on an external drive. Models you already have stay where they are, so move them yourself or download them again.'],
+win:['D:\\ollama\\models','A full path, for example on another drive. Models you already have stay where they are, so move them yourself or download them again.'],
+linux:['/data/ollama/models','A folder that holds only models. See the note beside the commands before you run them.'],
+docker:['/data/ollama','A folder on your computer that keeps models and settings outside the container. Leave it empty to use a Docker volume called "ollama".']};
+const os=()=>document.querySelector('input[name=os]:checked').value;
+function list(el,tag,items,cls){el.replaceChildren(...items.map(t=>{const n=document.createElement(tag);n.textContent=t;if(cls)n.className=cls;return n}))}
+function draw(){
+  const o=os(), v={os:o,dir:$('dir').value.trim()};
+  IDS.forEach(i=>v[i]=$(i).value); BOX.forEach(i=>v[i]=$(i).checked);
+  $('dir').placeholder=HINT[o][0]; $('dirh').textContent=HINT[o][1];
+  const r=buildOllama(v);
+  $('dire').hidden=!r.error; $('dire').textContent=r.error||'';
+  $('dir').setAttribute('aria-invalid',r.error?'true':'false');
+  $('cmd').textContent=r.cmd; $('undo').textContent=r.undo; $('un').textContent=r.undoNote||'';
+  list($('steps'),'li',r.steps); list($('notes'),'p',r.notes,'note');
+  $('h1l').textContent=r.where;
+  document.querySelectorAll('.copy').forEach(b=>b.disabled=!r.ok);
+}
+function reset(){IDS.forEach(i=>$(i).value='');BOX.forEach(i=>$(i).checked=false);$('dir').value=''}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{reset();const p=b.dataset.p;
+  if(p==='code'){$('ctx').value='65536';$('keep').value='30m'}
+  if(p==='lan'){$('lan').checked=true;$('keep').value='1h'}
+  if(p==='mem'){$('ctx').value='4096';$('keep').value='0';$('kv').value='q8_0';$('par').value='1';$('max').value='1'}
+  draw()});
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const t=$(b.dataset.c);
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copied'}
+  catch(e){const s=getSelection(),r=document.createRange();r.selectNodeContents(t);s.removeAllRanges();s.addRange(r);b.textContent='Selected'}
+  setTimeout(()=>b.textContent='Copy',1600)});
+const ua=navigator.userAgent; const g=/Windows/.test(ua)?'win':/Linux|X11/.test(ua)&&!/Android/.test(ua)?'linux':'mac';
+document.querySelector('input[name=os][value='+g+']').checked=true;
+$('f').addEventListener('input',draw); $('os').addEventListener('change',draw); draw();
+</script>
+</body>
+</html>
